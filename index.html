@@ -199,7 +199,7 @@
       color: var(--text-muted);
     }
 
-    /* Screenshot Showcase Frame */
+    /* Single Screenshot Showcase Frame */
     .showcase-wrap {
       margin: 48px auto 0;
       max-width: 860px;
@@ -214,23 +214,6 @@
       display: block;
       width: 100%;
       height: auto;
-    }
-
-    .extra-shots {
-      margin: 16px auto 0;
-      max-width: 860px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .extra-shots img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
     }
 
     /* Sections */
@@ -524,19 +507,12 @@
         </div>
         <div class="hero-meta">Works on Chrome, Brave, Edge, and Arc · 100% local storage</div>
 
-        <!-- Main Before / After Screenshot -->
+        <!-- Single Before / After Screenshot -->
         <div class="showcase-wrap">
           <img
             src="unnamed.jpg"
-            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='unnamed1.jpg';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='preview.jpg';}"
             alt="Before and After comparison showing Element Hider & Web Cleaner removing distracting elements"
           />
-        </div>
-
-        <!-- Additional Screenshots (automatically hides if file is not present) -->
-        <div class="extra-shots">
-          <img src="unnamed1.jpg" alt="Element Hider feature preview 1" onerror="this.style.display='none'" />
-          <img src="unnamed2.jpg" alt="Element Hider feature preview 2" onerror="this.style.display='none'" />
         </div>
       </div>
     </section>
