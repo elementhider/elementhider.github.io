@@ -20,13 +20,11 @@
       --border-strong: #d4d4d8;
       --accent: #18181b;
       --accent-hover: #27272a;
-      --highlight: #ef4444;
-      --highlight-soft: rgba(239, 68, 68, 0.08);
       --green: #16a34a;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 12px 32px -6px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
     }
 
     * {
@@ -88,10 +86,10 @@
       width: 28px;
       height: 28px;
       border-radius: 7px;
-      background: var(--accent);
+      background: #ffffff;
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      color: #fff;
       flex-shrink: 0;
     }
 
@@ -145,7 +143,7 @@
 
     /* Hero */
     .hero {
-      padding: 76px 0 56px;
+      padding: 72px 0 64px;
       text-align: center;
     }
 
@@ -201,189 +199,38 @@
       color: var(--text-muted);
     }
 
-    /* Interactive Demo Window (reception.sh style product preview) */
-    .demo-wrap {
-      margin: 52px auto 0;
-      max-width: 820px;
+    /* Screenshot Showcase Frame */
+    .showcase-wrap {
+      margin: 48px auto 0;
+      max-width: 860px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--bg);
       box-shadow: var(--shadow-md);
       overflow: hidden;
-      text-align: left;
     }
 
-    .browser-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
+    .showcase-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
-    .dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--border-strong);
-    }
-
-    .url-bar {
-      flex: 1;
-      max-width: 380px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    .ext-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .picker-toggle {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .picker-toggle.active {
-      background: var(--highlight);
-      color: #fff;
-      border-color: var(--highlight);
-    }
-
-    .reset-demo {
-      font-size: 12px;
-      color: var(--text-muted);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    .reset-demo:hover {
-      color: var(--text);
-    }
-
-    .demo-canvas {
-      padding: 20px;
-      background: var(--bg);
+    .extra-shots {
+      margin: 16px auto 0;
+      max-width: 860px;
       display: grid;
-      grid-template-columns: 1fr 220px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
-      min-height: 270px;
     }
 
-    @media (max-width: 680px) {
-      .demo-canvas {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .demo-main {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .clean-card {
+    .extra-shots img {
+      display: block;
+      width: 100%;
+      height: auto;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      background: var(--bg-subtle);
-    }
-
-    .clean-card h4 {
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .clean-card p {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin: 0;
-      max-width: none;
-    }
-
-    .clutter-item {
-      position: relative;
-      border: 1px dashed var(--border-strong);
-      border-radius: 8px;
-      padding: 12px 14px;
-      background: #fffbeb;
-      font-size: 12.5px;
-      color: #78350f;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.15s ease;
-    }
-
-    .picker-active .clutter-item {
-      cursor: crosshair;
-    }
-
-    .picker-active .clutter-item:hover {
-      outline: 2px solid var(--highlight);
-      background: var(--highlight-soft);
-      color: var(--text);
-    }
-
-    .picker-active .clutter-item:hover::after {
-      content: "Click to hide";
-      position: absolute;
-      top: -10px;
-      right: 10px;
-      background: var(--highlight);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .clutter-item.hidden {
-      display: none;
-    }
-
-    .demo-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .demo-footer-note {
-      padding: 10px 16px;
-      background: var(--bg-subtle);
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
     }
 
     /* Sections */
@@ -427,6 +274,9 @@
       .grid-3 {
         grid-template-columns: 1fr;
       }
+      .nav-links a:not(.btn) {
+        display: none;
+      }
     }
 
     .card {
@@ -445,7 +295,7 @@
       display: grid;
       place-items: center;
       margin-bottom: 14px;
-      color: var(--text);
+      font-size: 16px;
     }
 
     .card h3 {
@@ -634,9 +484,12 @@
     <div class="container nav">
       <a href="#" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
-            <path d="M13 13l6 6"/>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L21 12L12 12V3Z" fill="#ef4444"/>
+            <path d="M12 3L3 12L12 12V3Z" fill="#3b82f6"/>
+            <path d="M12 21L3 12L12 12V21Z" fill="#ef4444"/>
+            <path d="M12 21L21 12L12 12V21Z" fill="#3b82f6"/>
+            <rect x="8.5" y="8.5" width="7" height="7" transform="rotate(45 12 12)" fill="#ffffff"/>
           </svg>
         </span>
         <span>Element Hider &amp; Web Cleaner</span>
@@ -646,7 +499,7 @@
         <a href="#faq">FAQ</a>
         <a href="#support">Support</a>
         <a href="#privacy">Privacy</a>
-        <a href="https://chromewebstore.google.com/detail/hlggnicdmpgpkeefalacaflmdgkiemeo" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 7px 13px; font-size: 13px;">Add to Chrome</a>
+        <a href="https://chromewebstore.google.com/detail/element-hider-web-cleaner/hlggnicdmpgpkeefalacaflmdgkiemeo" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 7px 13px; font-size: 13px;">Add to Chrome</a>
       </nav>
     </div>
   </header>
@@ -661,61 +514,29 @@
         </div>
         <h1>Point, click, and remove any distracting element permanently.</h1>
         <p>
-          Take control of any webpage. Hide sticky headers, TradingView upgrade nags, YouTube Shorts, or cookie popups once—and they stay gone even after a hard refresh.
+          Take control of any webpage. Hide sticky headers, social media news feeds, TradingView upgrade nags, or cookie popups once—and they stay gone even after a hard refresh.
         </p>
         <div class="hero-actions">
-          <a href="https://chromewebstore.google.com/detail/hlggnicdmpgpkeefalacaflmdgkiemeo" target="_blank" rel="noopener" class="btn btn-primary">
+          <a href="https://chromewebstore.google.com/detail/element-hider-web-cleaner/hlggnicdmpgpkeefalacaflmdgkiemeo" target="_blank" rel="noopener" class="btn btn-primary">
             Install for Chrome — It's Free
           </a>
           <a href="#support" class="btn btn-secondary">Get Support</a>
         </div>
         <div class="hero-meta">Works on Chrome, Brave, Edge, and Arc · 100% local storage</div>
 
-        <!-- Interactive Live Preview -->
-        <div class="demo-wrap" id="demoBox">
-          <div class="browser-bar">
-            <div class="dots"><span></span><span></span><span></span></div>
-            <div class="url-bar">tradingview.com/chart</div>
-            <div class="ext-controls">
-              <button class="picker-toggle active" id="pickerBtn" type="button">
-                <span>●</span> Start Picking: ON
-              </button>
-              <button class="reset-demo" id="resetBtn" type="button">Reset</button>
-            </div>
-          </div>
-          <div class="demo-canvas picker-active" id="demoCanvas">
-            <div class="demo-main">
-              <div class="clutter-item" data-demo-hide>
-                <span><strong>Banner:</strong> Upgrade to Pro+ for 60% off — Limited Time!</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">[ad-banner]</span>
-              </div>
-              <div class="clean-card">
-                <h4>BTC / USD · 15m Chart Workspace</h4>
-                <p>Clean, unobstructed view. Your actual workspace stays untouched while distractions disappear permanently.</p>
-              </div>
-              <div class="clutter-item" data-demo-hide>
-                <span><strong>Popup:</strong> Subscribe to our daily market newsletter</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">[modal-overlay]</span>
-              </div>
-            </div>
-            <div class="demo-sidebar">
-              <div class="clutter-item" data-demo-hide style="flex-direction: column; align-items: flex-start; gap: 4px;">
-                <strong>Sidebar Feed</strong>
-                <span>Trending social ideas &amp; sponsored posts</span>
-              </div>
-              <div class="clean-card" style="flex: 1;">
-                <h4>Watchlist</h4>
-                <p>AAPL · NVDA · EURUSD</p>
-              </div>
-              <div class="clutter-item" data-demo-hide>
-                <span>💬 Live Support Chat</span>
-              </div>
-            </div>
-          </div>
-          <div class="demo-footer-note">
-            <span>Try it: click any dashed yellow block above to hide it.</span>
-            <span id="hiddenCount">0 elements hidden</span>
-          </div>
+        <!-- Main Before / After Screenshot -->
+        <div class="showcase-wrap">
+          <img
+            src="unnamed.jpg"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='unnamed1.jpg';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='preview.jpg';}"
+            alt="Before and After comparison showing Element Hider & Web Cleaner removing distracting elements"
+          />
+        </div>
+
+        <!-- Additional Screenshots (automatically hides if file is not present) -->
+        <div class="extra-shots">
+          <img src="unnamed1.jpg" alt="Element Hider feature preview 1" onerror="this.style.display='none'" />
+          <img src="unnamed2.jpg" alt="Element Hider feature preview 2" onerror="this.style.display='none'" />
         </div>
       </div>
     </section>
@@ -771,6 +592,13 @@
         <p class="section-desc">Tailor busy interfaces to show only what you actually came for.</p>
         <div class="use-cases">
           <div class="use-case-row">
+            <span class="use-case-tag">Social</span>
+            <div>
+              <h4>X (Twitter), Reddit, Facebook &amp; Discord</h4>
+              <p>Hide trending news panels, promoted posts, "Suggested for You" feeds, Reels, and Nitro upsell banners.</p>
+            </div>
+          </div>
+          <div class="use-case-row">
             <span class="use-case-tag">Trading</span>
             <div>
               <h4>TradingView &amp; Financial Charts</h4>
@@ -782,13 +610,6 @@
             <div>
               <h4>YouTube Focus Mode</h4>
               <p>Remove Shorts shelves, comment sections, end-screen cards, or the recommended sidebar.</p>
-            </div>
-          </div>
-          <div class="use-case-row">
-            <span class="use-case-tag">Social</span>
-            <div>
-              <h4>Reddit, Facebook &amp; Discord</h4>
-              <p>Hide promoted posts, "Suggested for You" feeds, Reels, and Nitro upsell banners.</p>
             </div>
           </div>
           <div class="use-case-row">
@@ -846,7 +667,7 @@
               ✉️ laravinela@gmail.com
             </a>
             <div style="margin-top: 16px;">
-              <a href="https://chromewebstore.google.com/detail/hlggnicdmpgpkeefalacaflmdgkiemeo/support" target="_blank" rel="noopener" style="font-size: 13px; color: var(--text-secondary); text-decoration: underline;">
+              <a href="https://chromewebstore.google.com/detail/element-hider-web-cleaner/hlggnicdmpgpkeefalacaflmdgkiemeo/support" target="_blank" rel="noopener" style="font-size: 13px; color: var(--text-secondary); text-decoration: underline;">
                 Open Chrome Web Store Support Hub →
               </a>
             </div>
@@ -870,7 +691,7 @@
     <div class="container footer-inner">
       <div>© 2026 Element Hider &amp; Web Cleaner · Built for a calmer web.</div>
       <div class="footer-links">
-        <a href="https://chromewebstore.google.com/detail/hlggnicdmpgpkeefalacaflmdgkiemeo" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="https://chromewebstore.google.com/detail/element-hider-web-cleaner/hlggnicdmpgpkeefalacaflmdgkiemeo" target="_blank" rel="noopener">Chrome Web Store</a>
         <a href="#support">Support</a>
         <a href="#privacy">Privacy Policy</a>
         <a href="mailto:laravinela@gmail.com">Contact</a>
@@ -878,38 +699,5 @@
     </div>
   </footer>
 
-  <script>
-    const pickerBtn = document.getElementById('pickerBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const demoCanvas = document.getElementById('demoCanvas');
-    const hiddenCount = document.getElementById('hiddenCount');
-    const items = document.querySelectorAll('[data-demo-hide]');
-    let picking = true;
-
-    function updateCount() {
-      const hidden = document.querySelectorAll('[data-demo-hide].hidden').length;
-      hiddenCount.textContent = hidden === 1 ? '1 element hidden' : `${hidden} elements hidden`;
-    }
-
-    pickerBtn.addEventListener('click', () => {
-      picking = !picking;
-      pickerBtn.classList.toggle('active', picking);
-      demoCanvas.classList.toggle('picker-active', picking);
-      pickerBtn.innerHTML = picking ? '<span>●</span> Start Picking: ON' : '<span>○</span> Start Picking: OFF';
-    });
-
-    items.forEach(item => {
-      item.addEventListener('click', () => {
-        if (!picking) return;
-        item.classList.add('hidden');
-        updateCount();
-      });
-    });
-
-    resetBtn.addEventListener('click', () => {
-      items.forEach(item => item.classList.remove('hidden'));
-      updateCount();
-    });
-  </script>
 </body>
 </html>
